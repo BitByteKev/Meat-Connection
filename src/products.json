@@ -1,6 +1,7 @@
 [
   {
     "id": "Tritip A5",
+    "slug": "tri-tip-a5",
     "cat": "jp",
     "tone": "charcoal",
     "images": [
@@ -43,6 +44,7 @@
   },
   {
     "id": "filete",
+    "slug": "filete-a5",
     "cat": "jp",
     "tone": "kraft",
     "images": [
@@ -85,6 +87,7 @@
   },
   {
     "id": "ribeye",
+    "slug": "rib-eye-a5",
     "cat": "jp",
     "tone": "red",
     "images": [
@@ -126,6 +129,7 @@
   },
   {
     "id": "picana A5",
+    "slug": "picana-a5",
     "cat": "jp",
     "tone": "cream",
     "images": [
@@ -171,6 +175,7 @@
   },
   {
     "id": "New York Aus",
+    "slug": "new-york",
     "cat": "au",
     "tone": "charcoal",
     "images": [
@@ -278,6 +283,7 @@
   },
   {
     "id": "tbone",
+    "slug": "t-bone",
     "cat": "au",
     "tone": "kraft",
     "images": [
@@ -322,6 +328,7 @@
   },
   {
     "id": "paleta",
+    "slug": "paleta",
     "cat": "au",
     "tone": "cream",
     "images": [
@@ -377,6 +384,7 @@
   },
   {
     "id": "denver",
+    "slug": "denver-aus",
     "cat": "au",
     "tone": "charcoal",
     "images": [
@@ -421,6 +429,7 @@
   },
   {
     "id": "topround",
+    "slug": "top-round-a5",
     "cat": "jp",
     "tone": "kraft",
     "images": [
@@ -463,6 +472,7 @@
   },
   {
     "id": "lengua",
+    "slug": "lengua-aus",
     "cat": "au",
     "tone": "red",
     "images": [
@@ -505,6 +515,7 @@
   },
   {
     "id": "New York",
+    "slug": "new-york-ba",
     "cat": "mackas",
     "tone": "charcoal",
     "images": [
@@ -585,6 +596,7 @@
   },
   {
     "id": "Salchicha",
+    "slug": "salchicha-usa-4-pack",
     "cat": "us",
     "tone": "cream",
     "images": [
@@ -630,6 +642,7 @@
   },
   {
     "id": "Rib Eye Aus",
+    "slug": "rib-eye",
     "cat": "au",
     "tone": "charcoal",
     "images": [
@@ -744,6 +757,7 @@
   },
   {
     "id": "diezmillo",
+    "slug": "diezmillo-a5",
     "cat": "jp",
     "tone": "charcoal",
     "images": [
@@ -785,6 +799,7 @@
   },
   {
     "id": "flatiron",
+    "slug": "flat-iron-a5",
     "cat": "jp",
     "tone": "kraft",
     "images": [
@@ -826,6 +841,7 @@
   },
   {
     "id": "ribfinger",
+    "slug": "rib-finger-a5",
     "cat": "jp",
     "tone": "cream",
     "images": [
@@ -869,6 +885,7 @@
   },
   {
     "id": "shortplate",
+    "slug": "short-plate-a5",
     "cat": "jp",
     "tone": "red",
     "images": [
@@ -913,6 +930,7 @@
   },
   {
     "id": "shortrib",
+    "slug": "short-rib-kit-a5",
     "cat": "jp",
     "tone": "charcoal",
     "images": [
@@ -957,6 +975,7 @@
   },
   {
     "id": "sirloin",
+    "slug": "sirloin-a5",
     "cat": "jp",
     "tone": "kraft",
     "images": [
@@ -1010,6 +1029,7 @@
   },
   {
     "id": "flap",
+    "slug": "vacio-flap-a5",
     "cat": "jp",
     "tone": "cream",
     "images": [
@@ -1066,6 +1086,7 @@
   },
   {
     "id": "Tablita",
+    "slug": "tablita-a5",
     "cat": "jp",
     "tone": "red",
     "images": [
@@ -1107,6 +1128,7 @@
   },
   {
     "id": "Arrachera Outside",
+    "slug": "arrachera-outside",
     "cat": "mackas",
     "tone": "kraft",
     "images": [
@@ -1160,6 +1182,7 @@
   },
   {
     "id": "brisket",
+    "slug": "brisket-ba",
     "cat": "mackas",
     "tone": "cream",
     "images": [
@@ -1202,6 +1225,7 @@
   },
   {
     "id": "BA diezmillo",
+    "slug": "diezmillo",
     "cat": "mackas",
     "tone": "red",
     "images": [
@@ -1255,6 +1279,7 @@
   },
   {
     "id": "hanging",
+    "slug": "hanging-tender-ba",
     "cat": "mackas",
     "tone": "charcoal",
     "images": [
@@ -1283,6 +1308,7 @@
   },
   {
     "id": "lengua Black Angus",
+    "slug": "lengua",
     "cat": "mackas",
     "tone": "kraft",
     "images": [
@@ -1310,6 +1336,7 @@
   },
   {
     "id": "picana black angus",
+    "slug": "picana",
     "cat": "mackas",
     "tone": "cream",
     "images": [
@@ -1388,6 +1415,7 @@
   },
   {
     "id": "ribeye black angus",
+    "slug": "rib-eye-1",
     "cat": "mackas",
     "tone": "red",
     "images": [
@@ -1456,6 +1484,7 @@
   },
   {
     "id": "tomahawk black angus",
+    "slug": "tomahawk",
     "cat": "mackas",
     "tone": "charcoal",
     "images": [
@@ -1498,6 +1527,7 @@
   },
   {
     "id": "Arrachera Inside Aus",
+    "slug": "arrachera-inside",
     "cat": "au",
     "tone": "kraft",
     "images": [
@@ -1552,6 +1582,7 @@
   },
   {
     "id": "Filete australiano",
+    "slug": "filete",
     "cat": "au",
     "tone": "cream",
     "images": [
@@ -1608,6 +1639,7 @@
   },
   {
     "id": "filete USA",
+    "slug": "filete-usa",
     "cat": "us",
     "tone": "red",
     "images": [
@@ -1648,6 +1680,7 @@
   },
   {
     "id": "picana wagyu australiano",
+    "slug": "picana-1",
     "cat": "au",
     "tone": "cream",
     "images": [
@@ -1737,6 +1770,7 @@
   },
   {
     "id": "Flap-Wagyu-Australiano",
+    "slug": "vacio-flap-meat",
     "cat": "au",
     "tone": "charcoal",
     "images": [
@@ -1794,6 +1828,7 @@
   },
   {
     "id": "Arrachera Inside USA",
+    "slug": "arrachera-inside-usa",
     "cat": "us",
     "tone": "kraft",
     "images": [
@@ -1859,6 +1894,7 @@
   },
   {
     "id": "brisket australiano",
+    "slug": "brisket",
     "cat": "au",
     "tone": "cream",
     "images": [
@@ -1925,6 +1961,7 @@
   },
   {
     "id": "Chamorro Wagyu Australiano",
+    "slug": "chamorro",
     "cat": "au",
     "tone": "red",
     "images": [
@@ -1969,6 +2006,7 @@
   },
   {
     "id": "Chuck Short Australiano",
+    "slug": "chuck-short-rib",
     "cat": "au",
     "tone": "charcoal",
     "images": [
@@ -2012,6 +2050,7 @@
   },
   {
     "id": "diezmillo Australiano",
+    "slug": "diezmillo-1",
     "cat": "au",
     "tone": "kraft",
     "images": [
@@ -2105,6 +2144,7 @@
   },
   {
     "id": "Karubi Wagyu Australiano",
+    "slug": "karubi-plate",
     "cat": "au",
     "tone": "red",
     "images": [
@@ -2160,6 +2200,7 @@
   },
   {
     "id": "Sirloin Wagyu Australiano",
+    "slug": "sirloin-c-picana",
     "cat": "au",
     "tone": "charcoal",
     "images": [
@@ -2225,6 +2266,7 @@
   },
   {
     "id": "Sirloin Rostbiff Wagyu Australiano",
+    "slug": "sirloin-rostbiff",
     "cat": "au",
     "tone": "kraft",
     "images": [
@@ -2288,6 +2330,7 @@
   },
   {
     "id": "tablitaKr__gen",
+    "slug": "tablita-chuck-tail",
     "cat": "au",
     "tone": "cream",
     "images": [
@@ -2368,6 +2411,7 @@
   },
   {
     "id": "tomahawkKr__gen",
+    "slug": "tomahawk-1",
     "cat": "au",
     "tone": "red",
     "images": [
@@ -2421,6 +2465,7 @@
   },
   {
     "id": "Flatiron Wagyu Australiano",
+    "slug": "flat-iron-aus",
     "cat": "au",
     "tone": "kraft",
     "images": [
@@ -2465,6 +2510,7 @@
   },
   {
     "id": "Diezmillo USA",
+    "slug": "diezmillo-chuck-roll-usa",
     "cat": "us",
     "tone": "cream",
     "images": [
@@ -2506,6 +2552,7 @@
   },
   {
     "id": "jewelPaletaKr__gen",
+    "slug": "paleta-bolar-blade",
     "cat": "au",
     "tone": "charcoal",
     "images": [
@@ -2549,6 +2596,7 @@
   },
   {
     "id": "ribeyeliponUSA",
+    "slug": "rib-eye-lip-on-usa",
     "cat": "us",
     "tone": "kraft",
     "images": [
@@ -2615,6 +2663,7 @@
   },
   {
     "id": "chuckshortribUs__gen",
+    "slug": "chuck-short-rib-usa",
     "cat": "us",
     "tone": "charcoal",
     "images": [
@@ -2655,6 +2704,7 @@
   },
   {
     "id": "costillaUs__gen",
+    "slug": "short-rib-usa",
     "cat": "us",
     "tone": "kraft",
     "images": [
@@ -2699,6 +2749,7 @@
   },
   {
     "id": "backribUs__gen",
+    "slug": "short-rib",
     "cat": "au",
     "tone": "charcoal",
     "images": [
@@ -2743,6 +2794,7 @@
   },
   {
     "id": "ribcapUs__gen",
+    "slug": "rib-cap",
     "cat": "us",
     "tone": "charcoal",
     "images": [
@@ -2786,6 +2838,7 @@
   },
   {
     "id": "tuetanoUs__gen",
+    "slug": "tuetano-femur-bones",
     "cat": "us",
     "tone": "cream",
     "images": [
@@ -2814,6 +2867,7 @@
   },
   {
     "id": "New-york-A5-Japones",
+    "slug": "new-york-a5",
     "cat": "jp",
     "tone": "charcoal",
     "images": [
@@ -2856,6 +2910,7 @@
   },
   {
     "id": "Arrachera A5",
+    "slug": "arrachera-a5",
     "cat": "jp",
     "tone": "charcoal",
     "images": [
@@ -2898,6 +2953,7 @@
   },
   {
     "id": "brisket-a5",
+    "slug": "brisket-a5",
     "cat": "jp",
     "tone": "kraft",
     "images": [
@@ -2941,6 +2997,7 @@
   },
   {
     "id": "ribcap-a5",
+    "slug": "rib-cap-a5",
     "cat": "jp",
     "tone": "cream",
     "images": [
@@ -2983,6 +3040,7 @@
   },
   {
     "id": "cachete-fullblood",
+    "slug": "cachete-fullblood",
     "cat": "au",
     "tone": "cream",
     "images": [
@@ -3025,6 +3083,7 @@
   },
   {
     "id": "hamburguesa-fullblood",
+    "slug": "hamburguesa-fullblood",
     "cat": "au",
     "tone": "charcoal",
     "images": [
@@ -3068,6 +3127,7 @@
   },
   {
     "id": "karubi-fullblood",
+    "slug": "karubi-plate-fullblood",
     "cat": "au",
     "tone": "kraft",
     "images": [
@@ -3110,6 +3170,7 @@
   },
   {
     "id": "knuckle-fullblood",
+    "slug": "knuckle-pulpa-bola-fullblood",
     "cat": "au",
     "tone": "cream",
     "images": [
@@ -3152,6 +3213,7 @@
   },
   {
     "id": "lengua-fullblood",
+    "slug": "lengua-fullblood",
     "cat": "au",
     "tone": "charcoal",
     "images": [
@@ -3194,6 +3256,7 @@
   },
   {
     "id": "rabo-fullblood",
+    "slug": "rabo-fullblood",
     "cat": "au",
     "tone": "cream",
     "images": [
@@ -3236,6 +3299,7 @@
   },
   {
     "id": "ribcap-fullblood",
+    "slug": "rib-cap-fullblood",
     "cat": "au",
     "tone": "charcoal",
     "images": [
@@ -3278,6 +3342,7 @@
   },
   {
     "id": "sirloin-fullblood",
+    "slug": "sirloin-fullblood",
     "cat": "au",
     "tone": "kraft",
     "images": [
@@ -3320,6 +3385,7 @@
   },
   {
     "id": "tablita-fullblood",
+    "slug": "tablita-chuck-tail-fullblood",
     "cat": "au",
     "tone": "cream",
     "images": [
@@ -3362,6 +3428,7 @@
   },
   {
     "id": "vacio-fullblood",
+    "slug": "vacio-flap-meat-fullblood",
     "cat": "au",
     "tone": "kraft",
     "images": [
@@ -3416,6 +3483,7 @@
   },
   {
     "id": "newyork-USA",
+    "slug": "new-york-usa",
     "cat": "us",
     "tone": "charcoal",
     "images": [
@@ -3479,6 +3547,7 @@
   },
   {
     "id": "cachete-cross",
+    "slug": "cachete-cross",
     "cat": "au",
     "tone": "cream",
     "images": [
@@ -3521,6 +3590,7 @@
   },
   {
     "id": "flatiron-cross",
+    "slug": "flat-iron-cross",
     "cat": "au",
     "tone": "charcoal",
     "images": [
@@ -3575,6 +3645,7 @@
   },
   {
     "id": "hamburguesa-cross",
+    "slug": "hamburguesa-cross",
     "cat": "au",
     "tone": "kraft",
     "images": [
@@ -3619,6 +3690,7 @@
   },
   {
     "id": "pulpanegra-cross",
+    "slug": "pulpa-negra-cross",
     "cat": "au",
     "tone": "cream",
     "images": [
@@ -3663,6 +3735,7 @@
   },
   {
     "id": "shortrib-cross",
+    "slug": "short-rib-cross",
     "cat": "au",
     "tone": "kraft",
     "images": [
@@ -3717,6 +3790,7 @@
   },
   {
     "id": "tocino-cross",
+    "slug": "tocino-cross",
     "cat": "au",
     "tone": "cream",
     "images": [
@@ -3759,6 +3833,7 @@
   },
   {
     "id": "costilla-chuckshortrib-angus",
+    "slug": "costilla-chuck-short-rib-ba",
     "cat": "mackas",
     "tone": "kraft",
     "images": [
@@ -3801,6 +3876,7 @@
   },
   {
     "id": "costilla-shortrib-angus",
+    "slug": "costilla-short-rib-ba",
     "cat": "mackas",
     "tone": "cream",
     "images": [
@@ -3843,6 +3919,7 @@
   },
   {
     "id": "ribcap-angus",
+    "slug": "rib-cap-espaldilla-ba",
     "cat": "mackas",
     "tone": "charcoal",
     "images": [
@@ -3885,6 +3962,7 @@
   },
   {
     "id": "ribeye-lipon-angus",
+    "slug": "rib-eye-lip-on-ba",
     "cat": "mackas",
     "tone": "kraft",
     "images": [
@@ -3927,6 +4005,7 @@
   },
   {
     "id": "tbone-angus",
+    "slug": "shortloin-t-bone-ba",
     "cat": "mackas",
     "tone": "cream",
     "images": [
@@ -3969,6 +4048,7 @@
   },
   {
     "id": "vacio-angus",
+    "slug": "vacio-flap-meat-ba",
     "cat": "mackas",
     "tone": "kraft",
     "images": [
@@ -4011,6 +4091,7 @@
   },
   {
     "id": "tbone-fullblood",
+    "slug": "shortloin-t-bone-fullblood",
     "cat": "au",
     "tone": "cream",
     "images": [
@@ -4053,6 +4134,7 @@
   },
   {
     "id": "Vacío-Corte-australiano",
+    "slug": "vacio-aus",
     "cat": "au",
     "tone": "charcoal",
     "images": [
@@ -4080,6 +4162,7 @@
   },
   {
     "id": "Shortloin Wagyu Australiano",
+    "slug": "shortloin-cross-aus",
     "cat": "au",
     "tone": "cream",
     "images": [
@@ -4119,6 +4202,7 @@
   },
   {
     "id": "Rib-eye-lip-off-wagyu-cross-americano-abatti-ranch",
+    "slug": "rib-eye-lip-off-usa",
     "cat": "us",
     "tone": "charcoal",
     "images": [
@@ -4171,6 +4255,7 @@
   },
   {
     "id": "Picana-USA",
+    "slug": "picana-usa",
     "cat": "us",
     "tone": "charcoal",
     "images": [
@@ -4236,6 +4321,7 @@
   },
   {
     "id": "brisket-USA",
+    "slug": "brisket-usa",
     "cat": "us",
     "tone": "charcoal",
     "images": [
@@ -4302,6 +4388,7 @@
   },
   {
     "id": "paleta-shoulder-clod",
+    "slug": "paleta-shoulder-clod-usa",
     "cat": "us",
     "tone": "charcoal",
     "images": [

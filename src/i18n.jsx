@@ -26,6 +26,12 @@ export const STRINGS = {
     products: PRODUCT_STRINGS.es,
     review: {
       decrease: 'Reducir cantidad', increase: 'Aumentar cantidad', remove: 'Quitar corte',
+      heroWholesale: 'Mayoreo desde 25 kg combinados',
+      quotePricing: 'Precio por cotización', filters: 'Filtros', askWhatsApp: 'Preguntar por WhatsApp',
+      askAvailability: 'Consultar disponibilidad', availabilityIntro: 'Hola Meat Connection, quisiera consultar disponibilidad:',
+      referencePhoto: 'Foto de referencia. Confirma la presentación de tu selección al cotizar.',
+      unavailableLines: 'Fuera de la cotización por disponibilidad:', confirmSelection: 'Selección anterior por confirmar',
+      labelCaption: 'Etiqueta original de King River en un Rib Eye australiano. La etiqueta identifica la marca y el grado MB 4–5.',
       moreInfo: 'Más información', askPrice: 'Consultar precio', addQuote: 'Agregar a cotización',
       wholesaleRule: 'Mayoreo desde 25 kg combinados entre todos los cortes de tu cotización.',
       oneCut: '1 corte · mayoreo y menudeo', remainingOne: 'Te falta 1 kg para precio de mayoreo', remaining: 'Te faltan {kg} kg para precio de mayoreo', unlocked: 'Precio de mayoreo activado',
@@ -39,7 +45,7 @@ export const STRINGS = {
     notice: {
       processed: 'El producto se muestra ya procesado y empaquetado para una mejor visualización en nuestro sitio. Si lo prefiere en pieza base o desea recibirlo porcionado y empacado según sus necesidades, contamos con ese servicio adicional.',
       extraCost: 'Nota: El servicio de porcionado y empaque puede tener un costo extra.',
-      wholesale: 'Solo ofrecemos ventas mayoristas.',
+      wholesale: 'Menudeo y mayoreo desde 25 kg combinados.',
     },
     pdp: {
       back: 'Volver al catálogo', available: 'Disponible', soldOut: 'Agotado', presentation: 'Presentación',
@@ -146,6 +152,12 @@ export const STRINGS = {
     products: PRODUCT_STRINGS.en,
     review: {
       decrease: 'Decrease quantity', increase: 'Increase quantity', remove: 'Remove cut',
+      heroWholesale: 'Wholesale from 25 kg of mixed cuts',
+      quotePricing: 'Pricing by quote', filters: 'Filters', askWhatsApp: 'Ask on WhatsApp',
+      askAvailability: 'Check availability', availabilityIntro: 'Hi Meat Connection, I would like to check availability:',
+      referencePhoto: 'Reference photo. Confirm the presentation of your selection when requesting a quote.',
+      unavailableLines: 'Excluded from the quote due to availability:', confirmSelection: 'Previous selection to be confirmed',
+      labelCaption: 'Original King River label on an Australian rib eye. The label identifies the brand and the MB 4–5 grade.',
       moreInfo: 'More information', askPrice: 'Ask for pricing', addQuote: 'Add to quote',
       wholesaleRule: 'Wholesale pricing starts at 25 kg combined across all cuts in your quote.',
       oneCut: '1 cut · wholesale & retail', remainingOne: 'Add 1 kg to unlock wholesale pricing', remaining: 'Add {kg} kg to unlock wholesale pricing', unlocked: 'Wholesale pricing unlocked',
@@ -159,7 +171,7 @@ export const STRINGS = {
     notice: {
       processed: 'The product is shown already processed and packaged for better display on our site. If you prefer a base cut or would like it portioned and packed to your needs, we offer that additional service.',
       extraCost: 'Note: The portioning and packing service may carry an extra cost.',
-      wholesale: 'We only offer wholesale sales.',
+      wholesale: 'Retail available. Wholesale starts at 25 kg combined.',
     },
     pdp: {
       back: 'Back to catalog', available: 'Available', soldOut: 'Sold out', presentation: 'Format',

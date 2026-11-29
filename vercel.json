@@ -5,131 +5,829 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/producto/arrachera-inside-aus",
+      "destination": "/producto/arrachera-inside",
+      "permanent": true
+    },
+    {
+      "source": "/producto/arrachera-inside-skirt",
+      "destination": "/producto/arrachera-inside",
+      "permanent": true
+    },
+    {
       "source": "/producto/arrachera-inside-skirt-1",
-      "destination": "/producto/arrachera-inside-skirt",
+      "destination": "/producto/arrachera-inside",
+      "permanent": true
+    },
+    {
+      "source": "/producto/arrachera-inside-skirt-abatti-ranch",
+      "destination": "/producto/arrachera-inside-usa",
+      "permanent": true
+    },
+    {
+      "source": "/producto/arrachera-inside-skirt-king-river",
+      "destination": "/producto/arrachera-inside",
+      "permanent": true
+    },
+    {
+      "source": "/producto/arrachera-outside-black-angus",
+      "destination": "/producto/arrachera-outside",
+      "permanent": true
+    },
+    {
+      "source": "/producto/arrachera-outside-black-angus-macka-s",
+      "destination": "/producto/arrachera-outside",
+      "permanent": true
+    },
+    {
+      "source": "/producto/arrachera-outside-thin-skirt",
+      "destination": "/catalogo/wagyu-australiano",
+      "permanent": true
+    },
+    {
+      "source": "/producto/arrachera-outside-thin-skirt-l-grow",
+      "destination": "/catalogo/wagyu-australiano",
+      "permanent": true
+    },
+    {
+      "source": "/producto/brisket-abatti-ranch",
+      "destination": "/producto/brisket-usa",
+      "permanent": true
+    },
+    {
+      "source": "/producto/brisket-aus",
+      "destination": "/producto/brisket",
+      "permanent": true
+    },
+    {
+      "source": "/producto/brisket-black-angus",
+      "destination": "/producto/brisket-ba",
+      "permanent": true
+    },
+    {
+      "source": "/producto/brisket-black-angus-macka-s",
+      "destination": "/producto/brisket-ba",
+      "permanent": true
+    },
+    {
+      "source": "/producto/brisket-deckle",
+      "destination": "/producto/brisket",
+      "permanent": true
+    },
+    {
+      "source": "/producto/brisket-deckle-off-king-river",
+      "destination": "/producto/brisket",
       "permanent": true
     },
     {
       "source": "/producto/brisket-wagyu-americano",
-      "destination": "/producto/brisket-deckle",
+      "destination": "/producto/brisket-usa",
+      "permanent": true
+    },
+    {
+      "source": "/producto/cachete",
+      "destination": "/producto/cachete-fullblood",
+      "permanent": true
+    },
+    {
+      "source": "/producto/chamorro-aus",
+      "destination": "/producto/chamorro",
+      "permanent": true
+    },
+    {
+      "source": "/producto/chamorro-shin-shank",
+      "destination": "/producto/chamorro",
+      "permanent": true
+    },
+    {
+      "source": "/producto/chamorro-shin-shank-king-river",
+      "destination": "/producto/chamorro",
+      "permanent": true
+    },
+    {
+      "source": "/producto/chuck-short-aus",
+      "destination": "/producto/chuck-short-rib",
+      "permanent": true
+    },
+    {
+      "source": "/producto/chuck-short-rib-1",
+      "destination": "/producto/chuck-short-rib-usa",
+      "permanent": true
+    },
+    {
+      "source": "/producto/chuck-short-rib-abatti-ranch",
+      "destination": "/producto/chuck-short-rib-usa",
+      "permanent": true
+    },
+    {
+      "source": "/producto/chuck-short-rib-king-river",
+      "destination": "/producto/chuck-short-rib",
+      "permanent": true
+    },
+    {
+      "source": "/producto/costilla-short-rib-s-hueso",
+      "destination": "/producto/short-rib-usa",
+      "permanent": true
+    },
+    {
+      "source": "/producto/costilla-short-rib-s-hueso-abatti-ranch",
+      "destination": "/producto/short-rib-usa",
+      "permanent": true
+    },
+    {
+      "source": "/producto/denver-wagyu-australiano",
+      "destination": "/producto/denver-aus",
+      "permanent": true
+    },
+    {
+      "source": "/producto/denver-wagyu-australiano-marmoleo-alto",
+      "destination": "/producto/denver-aus",
+      "permanent": true
+    },
+    {
+      "source": "/producto/diezmillo-aus",
+      "destination": "/producto/diezmillo-1",
+      "permanent": true
+    },
+    {
+      "source": "/producto/diezmillo-ba",
+      "destination": "/producto/diezmillo",
+      "permanent": true
+    },
+    {
+      "source": "/producto/diezmillo-chuck-roll",
+      "destination": "/producto/diezmillo-1",
       "permanent": true
     },
     {
       "source": "/producto/diezmillo-chuck-roll-1",
-      "destination": "/producto/diezmillo-chuck-roll",
+      "destination": "/producto/diezmillo-1",
+      "permanent": true
+    },
+    {
+      "source": "/producto/diezmillo-chuck-roll-abatti-ranch",
+      "destination": "/producto/diezmillo-chuck-roll-usa",
+      "permanent": true
+    },
+    {
+      "source": "/producto/diezmillo-chuck-roll-black-angus",
+      "destination": "/producto/diezmillo",
+      "permanent": true
+    },
+    {
+      "source": "/producto/diezmillo-chuck-roll-black-angus-macka-s",
+      "destination": "/producto/diezmillo",
+      "permanent": true
+    },
+    {
+      "source": "/producto/diezmillo-chuck-roll-fullblood",
+      "destination": "/producto/diezmillo-1",
+      "permanent": true
+    },
+    {
+      "source": "/producto/diezmillo-chuck-roll-fullblood-jewel",
+      "destination": "/producto/diezmillo-1",
+      "permanent": true
+    },
+    {
+      "source": "/producto/diezmillo-chuck-roll-king-river",
+      "destination": "/producto/diezmillo-1",
+      "permanent": true
+    },
+    {
+      "source": "/producto/diezmillo-chuck-roll-wagyu-a5",
+      "destination": "/producto/diezmillo-a5",
       "permanent": true
     },
     {
       "source": "/producto/diezmillo-wagyu-australiano",
-      "destination": "/producto/diezmillo-chuck-roll",
+      "destination": "/producto/diezmillo-1",
       "permanent": true
     },
     {
       "source": "/producto/diezmillo-wagyu-australiano-1",
-      "destination": "/producto/diezmillo-chuck-roll",
+      "destination": "/producto/diezmillo-1",
+      "permanent": true
+    },
+    {
+      "source": "/producto/filete-aus",
+      "destination": "/producto/filete",
       "permanent": true
     },
     {
       "source": "/producto/filete-australiano",
-      "destination": "/producto/filete-tenderloin-wagyu",
+      "destination": "/producto/filete",
+      "permanent": true
+    },
+    {
+      "source": "/producto/filete-australiano-9",
+      "destination": "/producto/filete",
       "permanent": true
     },
     {
       "source": "/producto/filete-tenderloin",
-      "destination": "/producto/filete-tenderloin-wagyu",
+      "destination": "/producto/filete",
       "permanent": true
     },
     {
       "source": "/producto/filete-tenderloin-1",
-      "destination": "/producto/filete-tenderloin-wagyu",
+      "destination": "/producto/filete",
+      "permanent": true
+    },
+    {
+      "source": "/producto/filete-tenderloin-abatti-ranch",
+      "destination": "/producto/filete-usa",
+      "permanent": true
+    },
+    {
+      "source": "/producto/filete-tenderloin-king-river",
+      "destination": "/producto/filete",
+      "permanent": true
+    },
+    {
+      "source": "/producto/filete-tenderloin-wagyu",
+      "destination": "/producto/filete",
+      "permanent": true
+    },
+    {
+      "source": "/producto/filete-tenderloin-wagyu-fullblood",
+      "destination": "/producto/filete",
+      "permanent": true
+    },
+    {
+      "source": "/producto/filete-tenderloin-wagyu-fullblood-l-grow",
+      "destination": "/producto/filete",
+      "permanent": true
+    },
+    {
+      "source": "/producto/filete-tenderloin-wagyu-kobe",
+      "destination": "/catalogo/a5-japones",
+      "permanent": true
+    },
+    {
+      "source": "/producto/filete-tenderloin-wagyu-l-grow",
+      "destination": "/producto/filete",
+      "permanent": true
+    },
+    {
+      "source": "/producto/filete-wagyu-japones-a5",
+      "destination": "/producto/filete-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/filete-wagyu-japones-a5-marmoleo-alto",
+      "destination": "/producto/filete-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/flat-iron-purebred",
+      "destination": "/producto/flat-iron-aus",
+      "permanent": true
+    },
+    {
+      "source": "/producto/flat-iron-purebred-king-river",
+      "destination": "/producto/flat-iron-aus",
+      "permanent": true
+    },
+    {
+      "source": "/producto/flat-iron-wagyu-a5",
+      "destination": "/producto/flat-iron-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/hamburguesa",
+      "destination": "/producto/hamburguesa-cross",
+      "permanent": true
+    },
+    {
+      "source": "/producto/hanging-tender-black-angus",
+      "destination": "/producto/hanging-tender-ba",
+      "permanent": true
+    },
+    {
+      "source": "/producto/hanging-tender-black-angus-macka-s",
+      "destination": "/producto/hanging-tender-ba",
+      "permanent": true
+    },
+    {
+      "source": "/producto/karubi-plate-king-river",
+      "destination": "/producto/karubi-plate",
+      "permanent": true
+    },
+    {
+      "source": "/producto/knuckle-pulpa-bola",
+      "destination": "/producto/knuckle-pulpa-bola-fullblood",
+      "permanent": true
+    },
+    {
+      "source": "/producto/lengua-ba",
+      "destination": "/producto/lengua",
+      "permanent": true
+    },
+    {
+      "source": "/producto/lengua-black-angus",
+      "destination": "/producto/lengua",
+      "permanent": true
+    },
+    {
+      "source": "/producto/lengua-black-angus-macka-s",
+      "destination": "/producto/lengua",
+      "permanent": true
+    },
+    {
+      "source": "/producto/lengua-wagyu-australiano",
+      "destination": "/producto/lengua-aus",
+      "permanent": true
+    },
+    {
+      "source": "/producto/lengua-wagyu-australiano-marmoleo-alto",
+      "destination": "/producto/lengua-aus",
+      "permanent": true
+    },
+    {
+      "source": "/producto/meaty-back-rib-abatti-ranch",
+      "destination": "/producto/short-rib",
+      "permanent": true
+    },
+    {
+      "source": "/producto/new-york-aus",
+      "destination": "/producto/new-york",
+      "permanent": true
+    },
+    {
+      "source": "/producto/new-york-black-angus-australiano",
+      "destination": "/producto/new-york-ba",
+      "permanent": true
+    },
+    {
+      "source": "/producto/new-york-black-angus-australiano-marmoleo-medio",
+      "destination": "/producto/new-york-ba",
       "permanent": true
     },
     {
       "source": "/producto/new-york-fullblood",
-      "destination": "/producto/new-york-striploin-wagyu-fullblood",
+      "destination": "/producto/new-york",
+      "permanent": true
+    },
+    {
+      "source": "/producto/new-york-fullblood-jewel",
+      "destination": "/producto/new-york",
       "permanent": true
     },
     {
       "source": "/producto/new-york-striploin",
-      "destination": "/producto/new-york-wagyu-australiano",
+      "destination": "/producto/new-york",
       "permanent": true
     },
     {
       "source": "/producto/new-york-striploin-1",
-      "destination": "/producto/new-york-wagyu-australiano",
+      "destination": "/producto/new-york",
+      "permanent": true
+    },
+    {
+      "source": "/producto/new-york-striploin-abatti-ranch",
+      "destination": "/producto/new-york-usa",
+      "permanent": true
+    },
+    {
+      "source": "/producto/new-york-striploin-king-river",
+      "destination": "/producto/new-york",
+      "permanent": true
+    },
+    {
+      "source": "/producto/new-york-striploin-wagyu",
+      "destination": "/producto/new-york",
+      "permanent": true
+    },
+    {
+      "source": "/producto/new-york-striploin-wagyu-fullblood",
+      "destination": "/producto/new-york",
+      "permanent": true
+    },
+    {
+      "source": "/producto/new-york-striploin-wagyu-fullblood-l-grow",
+      "destination": "/producto/new-york",
+      "permanent": true
+    },
+    {
+      "source": "/producto/new-york-striploin-wagyu-l-grow",
+      "destination": "/producto/new-york",
+      "permanent": true
+    },
+    {
+      "source": "/producto/new-york-wagyu-australiano",
+      "destination": "/producto/new-york",
       "permanent": true
     },
     {
       "source": "/producto/new-york-wagyu-australiano-1",
-      "destination": "/producto/new-york-wagyu-australiano",
+      "destination": "/producto/new-york",
       "permanent": true
     },
     {
-      "source": "/producto/paleta-bolar-blade",
-      "destination": "/producto/paleta-wagyu-australiano",
+      "source": "/producto/new-york-wagyu-australiano-marmoleo-alto",
+      "destination": "/producto/new-york",
+      "permanent": true
+    },
+    {
+      "source": "/producto/paleta-aus",
+      "destination": "/producto/paleta",
+      "permanent": true
+    },
+    {
+      "source": "/producto/paleta-bolar-blade-fullblood",
+      "destination": "/producto/paleta-bolar-blade",
+      "permanent": true
+    },
+    {
+      "source": "/producto/paleta-bolar-blade-fullblood-jewel",
+      "destination": "/producto/paleta-bolar-blade",
+      "permanent": true
+    },
+    {
+      "source": "/producto/paleta-bolar-blade-king-river",
+      "destination": "/producto/paleta",
       "permanent": true
     },
     {
       "source": "/producto/paleta-shoulder-clod",
-      "destination": "/producto/paleta-wagyu-australiano",
+      "destination": "/producto/paleta-shoulder-clod-usa",
       "permanent": true
     },
     {
-      "source": "/producto/picana",
-      "destination": "/producto/picana-rump-cap-wagyu",
+      "source": "/producto/paleta-shoulder-clod-abatti-ranch",
+      "destination": "/producto/paleta-shoulder-clod-usa",
+      "permanent": true
+    },
+    {
+      "source": "/producto/paleta-wagyu-australiano",
+      "destination": "/producto/paleta",
+      "permanent": true
+    },
+    {
+      "source": "/producto/paleta-wagyu-australiano-marmoleo-alto",
+      "destination": "/producto/paleta",
+      "permanent": true
+    },
+    {
+      "source": "/producto/picana-abatti-ranch",
+      "destination": "/producto/picana-usa",
+      "permanent": true
+    },
+    {
+      "source": "/producto/picana-aus",
+      "destination": "/producto/picana-1",
+      "permanent": true
+    },
+    {
+      "source": "/producto/picana-ba",
+      "destination": "/producto/picana",
+      "permanent": true
+    },
+    {
+      "source": "/producto/picana-black-angus",
+      "destination": "/producto/picana",
+      "permanent": true
+    },
+    {
+      "source": "/producto/picana-black-angus-macka-s",
+      "destination": "/producto/picana",
       "permanent": true
     },
     {
       "source": "/producto/picana-rump-cap",
-      "destination": "/producto/picana-rump-cap-wagyu",
+      "destination": "/producto/picana-1",
+      "permanent": true
+    },
+    {
+      "source": "/producto/picana-rump-cap-king-river",
+      "destination": "/producto/picana-1",
+      "permanent": true
+    },
+    {
+      "source": "/producto/picana-rump-cap-wagyu",
+      "destination": "/producto/picana-1",
+      "permanent": true
+    },
+    {
+      "source": "/producto/picana-rump-cap-wagyu-l-grow",
+      "destination": "/producto/picana-1",
+      "permanent": true
+    },
+    {
+      "source": "/producto/picana-wagyu-japones-a5",
+      "destination": "/producto/picana-a5",
       "permanent": true
     },
     {
       "source": "/producto/picana-wagyu-japones-a5-1",
-      "destination": "/producto/picana-wagyu-japones-a5",
+      "destination": "/producto/picana-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/picana-wagyu-japones-a5-marmoleo-alto",
+      "destination": "/producto/picana-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rabo",
+      "destination": "/producto/rabo-fullblood",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-cap-abatti-ranch",
+      "destination": "/producto/rib-cap",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-cap-aus",
+      "destination": "/producto/rib-cap-fullblood",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-aus",
+      "destination": "/producto/rib-eye",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-ba",
+      "destination": "/producto/rib-eye-1",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-c-hueso",
+      "destination": "/catalogo/wagyu-australiano",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-c-hueso-export-rib-king-river",
+      "destination": "/catalogo/wagyu-australiano",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-cube-roll-fullblood",
+      "destination": "/producto/rib-eye",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-cube-roll-fullblood-jewel",
+      "destination": "/producto/rib-eye",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-cube-roll-lip-angus",
+      "destination": "/producto/rib-eye-1",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-cube-roll-lip-off-black-angus-macka-s",
+      "destination": "/producto/rib-eye-1",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-cube-roll-wagyu",
+      "destination": "/producto/rib-eye",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-cube-roll-wagyu-l-grow",
+      "destination": "/producto/rib-eye",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-king-river-marmoleo-alto",
+      "destination": "/producto/rib-eye",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-lip-off-cross-ame",
+      "destination": "/producto/rib-eye-lip-off-usa",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-lip-on-abatti-ranch",
+      "destination": "/producto/rib-eye-lip-on-usa",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-wagyu-australiano",
+      "destination": "/producto/rib-eye",
       "permanent": true
     },
     {
       "source": "/producto/rib-eye-wagyu-australiano-1",
-      "destination": "/producto/rib-eye-wagyu-australiano",
+      "destination": "/producto/rib-eye",
       "permanent": true
     },
     {
       "source": "/producto/rib-eye-wagyu-australiano-2",
-      "destination": "/producto/rib-eye-wagyu-australiano",
+      "destination": "/producto/rib-eye",
       "permanent": true
     },
     {
       "source": "/producto/rib-eye-wagyu-australiano-3",
-      "destination": "/producto/rib-eye-wagyu-australiano",
+      "destination": "/producto/rib-eye",
       "permanent": true
     },
     {
-      "source": "/producto/vacio-flap-meat",
-      "destination": "/producto/vacio-flap-meat-wagyu",
+      "source": "/producto/rib-eye-wagyu-australiano-marmoleo-bajo",
+      "destination": "/producto/rib-eye",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-wagyu-australiano-marmoleo-medio",
+      "destination": "/producto/rib-eye",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-wagyu-cross",
+      "destination": "/producto/rib-eye-lip-on-usa",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-wagyu-japones-a5",
+      "destination": "/producto/rib-eye-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-eye-wagyu-japones-a5-marmoleo-alto",
+      "destination": "/producto/rib-eye-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rib-finger-wagyu-a5",
+      "destination": "/producto/rib-finger-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/salchicha-ame-4-pack",
+      "destination": "/producto/salchicha-usa-4-pack",
+      "permanent": true
+    },
+    {
+      "source": "/producto/salchicha-wagyu-americano-4-pack",
+      "destination": "/producto/salchicha-usa-4-pack",
+      "permanent": true
+    },
+    {
+      "source": "/producto/short-plate-wagyu-a5",
+      "destination": "/producto/short-plate-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/short-rib-aus",
+      "destination": "/producto/short-rib",
+      "permanent": true
+    },
+    {
+      "source": "/producto/short-rib-kit-wagyu-a5",
+      "destination": "/producto/short-rib-kit-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/short-rib-wagyu-australiano",
+      "destination": "/producto/short-rib",
+      "permanent": true
+    },
+    {
+      "source": "/producto/shortloin-t-bone",
+      "destination": "/producto/shortloin-t-bone-fullblood",
+      "permanent": true
+    },
+    {
+      "source": "/producto/sirloin",
+      "destination": "/producto/sirloin-fullblood",
+      "permanent": true
+    },
+    {
+      "source": "/producto/sirloin-c-picana-d-rump",
+      "destination": "/producto/sirloin-c-picana",
+      "permanent": true
+    },
+    {
+      "source": "/producto/sirloin-c-picana-d-rump-king-river",
+      "destination": "/producto/sirloin-c-picana",
+      "permanent": true
+    },
+    {
+      "source": "/producto/sirloin-rostbiff-aus",
+      "destination": "/producto/sirloin-rostbiff",
+      "permanent": true
+    },
+    {
+      "source": "/producto/sirloin-rostbiff-king-river",
+      "destination": "/producto/sirloin-rostbiff",
+      "permanent": true
+    },
+    {
+      "source": "/producto/sirloin-set-wagyu-a5",
+      "destination": "/producto/sirloin-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/t-bone-wagyu-australiano",
+      "destination": "/producto/t-bone",
+      "permanent": true
+    },
+    {
+      "source": "/producto/t-bone-wagyu-australiano-marmoleo-alto",
+      "destination": "/producto/t-bone",
+      "permanent": true
+    },
+    {
+      "source": "/producto/tablita-chuck-tail-aus",
+      "destination": "/producto/tablita-chuck-tail-fullblood",
+      "permanent": true
+    },
+    {
+      "source": "/producto/tablita-chuck-tail-king-river",
+      "destination": "/producto/tablita-chuck-tail",
+      "permanent": true
+    },
+    {
+      "source": "/producto/tablita-chuck-tail-wagyu-a5",
+      "destination": "/producto/tablita-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/tomahawk-ba",
+      "destination": "/producto/tomahawk",
+      "permanent": true
+    },
+    {
+      "source": "/producto/tomahawk-black-angus",
+      "destination": "/producto/tomahawk",
+      "permanent": true
+    },
+    {
+      "source": "/producto/tomahawk-black-angus-macka-s",
+      "destination": "/producto/tomahawk",
+      "permanent": true
+    },
+    {
+      "source": "/producto/tomahawk-king-river",
+      "destination": "/producto/tomahawk-1",
+      "permanent": true
+    },
+    {
+      "source": "/producto/top-round-wagyu-japones-a5",
+      "destination": "/producto/top-round-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/top-round-wagyu-japones-a5-marmoleo-alto",
+      "destination": "/producto/top-round-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/tri-tip-wagyu-japones-a5",
+      "destination": "/producto/tri-tip-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/tri-tip-wagyu-japones-a5-marmoleo-alto",
+      "destination": "/producto/tri-tip-a5",
+      "permanent": true
+    },
+    {
+      "source": "/producto/tuetano-femur-bones-abatti-ranch",
+      "destination": "/producto/tuetano-femur-bones",
+      "permanent": true
+    },
+    {
+      "source": "/producto/vacio-flap-meat-king-river",
+      "destination": "/producto/vacio-flap-meat",
+      "permanent": true
+    },
+    {
+      "source": "/producto/vacio-flap-meat-wagyu",
+      "destination": "/producto/vacio-flap-meat",
+      "permanent": true
+    },
+    {
+      "source": "/producto/vacio-flap-meat-wagyu-l-grow",
+      "destination": "/producto/vacio-flap-meat",
+      "permanent": true
+    },
+    {
+      "source": "/producto/vacio-flap-wagyu-a5",
+      "destination": "/producto/vacio-flap-a5",
       "permanent": true
     },
     {
       "source": "/producto/wagyu-australiano-new-york",
-      "destination": "/producto/new-york-wagyu-australiano",
+      "destination": "/producto/new-york",
+      "permanent": true
+    },
+    {
+      "source": "/producto/wagyu-australiano-new-york-8-9",
+      "destination": "/producto/new-york",
       "permanent": true
     }
   ],
   "rewrites": [
     {
       "source": "/admin",
-      "destination": "/"
-    },
-    {
-      "source": "/catalogo",
-      "destination": "/"
-    },
-    {
-      "source": "/catalogo/(.*)",
-      "destination": "/"
-    },
-    {
-      "source": "/producto/(.*)",
       "destination": "/"
     }
   ],

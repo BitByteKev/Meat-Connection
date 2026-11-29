@@ -5,6 +5,7 @@
 // the original hand-written products in place.
 //   node build-catalog.mjs
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
+import { assignProductSlugs, retiredProductSlugs } from './src/product-slugs.js'
 const PATH = './src/products.json'
 const catalog = JSON.parse(readFileSync(PATH, 'utf8'))
 // Photos that actually exist in /images. A generated cut only shows a real photo
@@ -289,7 +290,8 @@ for (const cat of Object.keys(MASTER)) {
   }
 }
 
-const out = [...base, ...generated]
+const previousSlugs = new Map(catalog.map((p) => [p.id, p.slug]))
+const out = assignProductSlugs([...base, ...generated].map((p) => ({ ...p, slug: previousSlugs.get(p.id) })), retiredProductSlugs)
 writeFileSync(PATH, JSON.stringify(out, null, 2) + '\n', 'utf8')
 const byCat = {}; for (const p of out) byCat[p.cat] = (byCat[p.cat] || 0) + 1
 const withMarb = out.filter((p) => p.marbling).length

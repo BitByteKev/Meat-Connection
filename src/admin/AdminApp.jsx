@@ -10,6 +10,7 @@ import { exportProductsXlsx } from './exportXlsx.js'
 import ProductDetail from './ProductDetail.jsx'
 import MediaLibrary from './MediaLibrary.jsx'
 import CategoriesEditor from './CategoriesEditor.jsx'
+import { assignProductSlugs, retiredProductSlugs } from '../product-slugs.js'
 import { UPLOADED } from './uploads.js'
 
 const PW_KEY = 'mc_admin_pw'
@@ -34,6 +35,7 @@ const priceNum = (x) => { const n = parseFloat(x); return Number.isFinite(n) ? n
 function pruneCatalog(catalog) {
   return catalog.map((p) => ({
     id: p.id.trim(),
+    ...(p.slug ? { slug: p.slug } : {}),
     cat: p.cat,
     tone: p.tone,
     images: p.images,
@@ -212,7 +214,7 @@ export default function AdminApp() {
 
   async function save() {
     setStatus(null)
-    const pruned = pruneCatalog(catalog)
+    const pruned = assignProductSlugs(pruneCatalog(catalog), retiredProductSlugs)
     const err = validate(pruned)
     if (err) { setStatus({ ok: false, msg: err }); return }
     setSaving(true)
@@ -224,7 +226,9 @@ export default function AdminApp() {
       })
       if (res.ok) {
         setStatus({ ok: true, msg: 'Guardado. El sitio se actualizará en ~1 minuto.' })
-        setSavedJson(JSON.stringify(pruned))
+        const savedSlugs = new Map(pruned.map((p) => [p.id, p.slug]))
+        setCatalog((rows) => rows.map((p) => p.slug || !savedSlugs.has(p.id.trim()) ? p : { ...p, slug: savedSlugs.get(p.id.trim()) }))
+        setSavedJson(JSON.stringify(pruneCatalog(pruned)))
       } else if (res.status === 401) {
         setStatus({ ok: false, msg: 'Contraseña incorrecta.' })
         logout()

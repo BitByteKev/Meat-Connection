@@ -1,9 +1,11 @@
+import { MAYOREO_MIN, cartKg, cartType, variantLabel, makeQuoteLine, lineKey, addQuoteLine, restoreQuote } from './quote.js';
 import React from 'react'
 import * as ReactDOM from 'react-dom/client'
 import { Analytics } from '@vercel/analytics/react'
 import { LangProvider, useLang, getStrings, fmt } from './i18n.jsx'
 import { PRODUCTS as PRODUCT_LIST, PRODUCT_STRINGS } from './products.js'
 import { CATEGORY_KEYS, CAT_SLUG, SLUG_CAT, catOf, catLabel } from './categories.js'
+import kingRiverLabel from '../images/whatsapp-image-2026-07-28-at-15-25-38-ms58809j355.webp';
 import AdminApp from './admin/AdminApp.jsx'
 
 
@@ -35,14 +37,15 @@ function requestProductInfo(product, { variant, brand, qty, saleType } = {}) {
   const p = t.products[product.id];
   const variants = variant ? [variant] : (product.marbling?.variants || []);
   const brands = brand ? [brand] : brandKeys(variants);
+  const sku = variant ? variant.sku : product.sku;
   const details = [
-    t.wa.productInfoIntro,
+    product.available ? t.wa.productInfoIntro : t.review.availabilityIntro,
     p.name,
     catLabel(catOf(product), document.documentElement.lang || 'es'),
     brands.map((key) => brandInfo(key).name).join(' · '),
     product.marbling && variants.map((v) => gradeTag(v, product.marbling.system,
       (t.pdp.marbling.systems[product.marbling.system] || t.pdp.marbling.systems.aus).unit)).join(' · '),
-    product.sku && 'SKU: ' + product.sku,
+    sku && 'SKU: ' + sku,
     product.weight,
     qty && qty + ' kg' + (saleType ? ' · ' + t.pdp[saleType] : ''),
     p.description,
@@ -52,29 +55,37 @@ function requestProductInfo(product, { variant, brand, qty, saleType } = {}) {
   openWhatsApp(details.filter(Boolean).join('\n'));
 }
 
-/* Reorder: returning clients re-send their last order in one tap — their #1 friction.
-   We store only id/price/qty so the message rebuilds in the current language.
-   Falls back to a generic reorder message until a first order is placed on this device. */
 const LAST_ORDER_KEY = 'mc_last_order';
-function saveLastOrder(items) {
-  try { localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(items.map((i) => ({ id: i.id, qty: i.qty, saleType: i.saleType })))); } catch (e) {}
+const CART_KEY = 'mc_cart';
+function readQuote(key) {
+  try { return restoreQuote(JSON.parse(localStorage.getItem(key)), PRODUCTS); }
+  catch { return { items: [], unavailable: [] }; }
 }
-function loadLastOrder() {
-  try { const s = JSON.parse(localStorage.getItem(LAST_ORDER_KEY)); return Array.isArray(s) && s.length ? s : null; } catch (e) { return null; }
+function writeQuote(key, items) {
+  try { localStorage.setItem(key, JSON.stringify(items)); } catch {}
 }
-const productName = (id) => (getStrings().products[id] ? getStrings().products[id].name : id);
-/* El tipo de venta se decide por el TOTAL del carrito: 25 kg o más entre todos
-   los productos = precios de mayoreo en todas las líneas; menos = menudeo.
-   Cada línea guarda ambos precios de su grado y el efectivo se calcula aquí. */
-const MAYOREO_MIN = 25;
-const cartKg = (items) => items.reduce((s, i) => s + i.qty, 0);
-const cartType = (items) => (cartKg(items) >= MAYOREO_MIN ? 'mayoreo' : 'menudeo');
+const productName = (id) => getStrings().products[id]?.name || id;
+
+function selectionText(item) {
+  const p = PRODUCTS.find((p) => p.id === item.id);
+  const variants = p?.marbling?.variants || [];
+  const t = getStrings();
+  const brand = item.brand ? brandInfo(item.brand).name : '';
+  const grade = item.grade && p?.marbling
+    ? [t.pdp.marbling.systems[p.marbling.system]?.unit, item.grade].filter(Boolean).join(' ')
+    : item.grade;
+  const range = variants.some((v) => v.label === item.grade && v.marcas?.includes(item.brand) &&
+    item.lo != null && (v.lo !== item.lo || v.hi !== item.hi)) ? `(${item.lo}–${item.hi})` : '';
+  const incomplete = variants.length && (!item.grade || (!item.brand && brandKeys(variants).length));
+  return [brand, grade, range, incomplete && t.review.confirmSelection].filter(Boolean).join(' · ');
+}
 function orderLines(items) {
   const S = getStrings().pdp;
   const ty = cartType(items);
   const tipo = ty === 'menudeo' ? S.menudeo : S.mayoreo;
   return items.map((it) => {
-    let line = '• ' + productName(it.id) + (it.grade ? ' · ' + it.grade : '') + ' — ' + it.qty + ' kg (' + tipo + ')';
+    const selection = [productName(it.id), selectionText(it), it.sku && 'SKU ' + it.sku].filter(Boolean).join(' · ');
+    let line = '• ' + selection + ' — ' + it.qty + ' kg (' + tipo + ')';
     /* URL plana en su propia línea: WhatsApp la vuelve clic-able y abre la ficha
        del corte. Sin slug (producto eliminado de un pedido guardado) se omite. */
     if (PRODUCT_SLUG[it.id]) line += '\n' + location.origin + '/producto/' + PRODUCT_SLUG[it.id];
@@ -83,8 +94,10 @@ function orderLines(items) {
 }
 function reorderWhatsApp() {
   const wa = getStrings().wa;
-  const last = loadLastOrder();
-  openWhatsApp(last ? wa.reorderIntro + '\n' + orderLines(last) : wa.reorderGeneric);
+  const { items, unavailable } = readQuote(LAST_ORDER_KEY);
+  const removed = unavailable.length ? getStrings().review.unavailableLines + ' ' + unavailable.map(productName).join(', ') : '';
+  const intro = items.length ? wa.reorderIntro : (removed ? getStrings().review.availabilityIntro : wa.reorderGeneric);
+  openWhatsApp([intro, orderLines(items), removed].filter(Boolean).join('\n'));
 }
 
 /* Catálogo — orden, categoría y tono vienen de products.json (ver ./products.js).
@@ -106,28 +119,8 @@ const SEARCH_TEXT = Object.fromEntries(PRODUCTS.map((p) => {
 }));
 const TONE_BG = { charcoal: 'var(--mc-charcoal)', kraft: 'var(--mc-kraft)', cream: 'var(--mc-cream)', red: 'var(--mc-red)' };
 
-/* ===== URL slugs + client-side routing =====
-   Categories -> /catalogo/<slug>, products -> /producto/<slug>, home -> /.
-   Slugs are derived from the (stable) Spanish name so links don't change with
-   the language toggle. Deep links need the SPA-fallback rewrites in vercel.json. */
-function slugify(s) {
-  return (s || '').toString().normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-}
-// Category slugs / display mapping / labels come from categories.js (editable
-// via the admin Categorías section → categories.json).
-const PRODUCT_SLUG = {}; // id -> slug
-const SLUG_PRODUCT = {}; // slug -> product
-(() => {
-  const seen = {};
-  for (const p of PRODUCTS) {
-    const nm = (PRODUCT_STRINGS.es[p.id] && PRODUCT_STRINGS.es[p.id].name) || p.id;
-    const base = slugify(nm) || slugify(p.id);
-    const slug = seen[base] == null ? (seen[base] = 0, base) : `${base}-${++seen[base]}`;
-    PRODUCT_SLUG[p.id] = slug;
-    SLUG_PRODUCT[slug] = p;
-  }
-})();
+const PRODUCT_SLUG = Object.fromEntries(PRODUCTS.map((p) => [p.id, p.slug]));
+const SLUG_PRODUCT = new Map(PRODUCTS.map((p) => [p.slug, p]));
 function pathFor(view, cat, active) {
   if (view === 'product' && active) return `/producto/${PRODUCT_SLUG[active.id] || active.id}`;
   if (view === 'shop') return cat && cat !== 'all' ? `/catalogo/${CAT_SLUG[cat] || cat}` : '/catalogo';
@@ -135,7 +128,7 @@ function pathFor(view, cat, active) {
 }
 function parseLocation() {
   const parts = (typeof window !== 'undefined' ? window.location.pathname : '/').replace(/^\/+|\/+$/g, '').split('/');
-  if (parts[0] === 'producto' && SLUG_PRODUCT[parts[1]]) return { view: 'product', active: SLUG_PRODUCT[parts[1]], cat: 'all' };
+  if (parts[0] === 'producto' && SLUG_PRODUCT.get(parts[1])) return { view: 'product', active: SLUG_PRODUCT.get(parts[1]), cat: 'all' };
   if (parts[0] === 'catalogo') return { view: 'shop', active: null, cat: parts[1] ? (SLUG_CAT[parts[1]] || 'all') : 'all' };
   return { view: 'home', active: null, cat: 'all' };
 }
@@ -368,9 +361,10 @@ function Hero({ onShop, onQuote }) {
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '18px', lineHeight: 1.6, color: 'var(--mc-ink-100)', maxWidth: '460px', margin: '22px 0 32px', textShadow: '0 1px 12px rgba(0,0,0,0.5)' }}>
             {t.hero.para}
           </p>
+          <p className="mc-hero-wholesale">{t.review.heroWholesale}</p>
           <div className="mc-hero-cta" style={{ display: 'flex', gap: '12px' }}>
-            <Button variant="primary" size="lg" onClick={onQuote} iconLeft={<Icon name="MessageCircle" size={18} color="#fff" />}>{t.hero.ctaQuote}</Button>
-            <Button variant="secondary" size="lg" onClick={onShop} style={{ color: 'var(--mc-paper)', borderColor: 'var(--accent-gold)' }} iconRight={<Icon name="ArrowRight" size={18} color="var(--mc-paper)" />}>{t.hero.ctaCatalog}</Button>
+            <Button variant="primary" size="lg" onClick={onShop} iconRight={<Icon name="ArrowRight" size={18} />}>{t.hero.ctaCatalog}</Button>
+            <Button variant="secondary" size="lg" onClick={onQuote} style={{ color: 'var(--mc-paper)', borderColor: 'var(--accent-gold)' }} iconLeft={<Icon name="MessageCircle" size={18} />}>{t.hero.ctaQuote}</Button>
           </div>
           <div className="mc-stats" style={{ display: 'flex', gap: '28px', marginTop: '44px' }}>
             {t.hero.stats.map(([a, b]) => (
@@ -388,14 +382,16 @@ function Hero({ onShop, onQuote }) {
 
 /* ===== Product grid ===== */
 function ProductCard({ product, onOpen }) {
-  const { Card, Button } = window.MeatConnectionDesignSystem_3e7a26;
   const { t, lang } = useLang();
   const p = t.products[product.id];
+  const navigate = (event) => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    onOpen(product);
+  };
   return (
-    <Card variant="default" padding="none" style={{ display: 'flex', flexDirection: 'column', cursor: 'pointer', transition: 'box-shadow var(--dur-med), transform var(--dur-med)' }}
-      onClick={() => onOpen(product)}
-      onMouseOver={(e) => { e.currentTarget.style.boxShadow = 'var(--shadow-lg)'; e.currentTarget.style.transform = 'translateY(-3px)'; }}
-      onMouseOut={(e) => { e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.transform = 'translateY(0)'; }}>
+    <a className="mc-cut-card" href={pathFor('product', null, product)} onClick={navigate}
+      aria-label={t.card.readMore + ' · ' + p.name + ' · ' + catLabel(catOf(product), lang)}>
       <ProductImage product={product} aspect="4 / 3" />
       <div style={{ padding: '18px', display: 'flex', flexDirection: 'column', gap: '12px', flex: 1 }}>
         <div>
@@ -406,11 +402,9 @@ function ProductCard({ product, onOpen }) {
           {product.marbling && <div style={{ marginTop: '10px' }}><MarblingPill marbling={product.marbling} /></div>}
 
         </div>
-        <div style={{ marginTop: 'auto' }}>
-          <Button variant="secondary" size="sm" fullWidth onClick={(e) => { e.stopPropagation(); requestProductInfo(product); }} iconRight={<Icon name="MessageCircle" size={15} color="currentColor" />}>{t.review.moreInfo}</Button>
-        </div>
+        <span className="mc-cut-link">{t.card.readMore}<Icon name="ArrowRight" size={16} /></span>
       </div>
-    </Card>
+    </a>
   );
 }
 function ProductGrid({ products, onOpen }) {
@@ -597,8 +591,8 @@ function Carousel({ product, name, height = 560, index, onIndex, jumpKey }) {
 function marblingMax(system) { return system === 'bms' ? 12 : system === 'angus' ? 9 : 10; }
 function hiText(system, hi) { const m = marblingMax(system); return system === 'bms' ? String(hi) : (hi >= m ? '9+' : String(hi)); }
 // Catalog labels group the recorded scores into the supported display ranges.
-function variantLabel(v, system) {
-  return v.label || (system === 'bms' && v.lo >= 10 ? '10-12' : v.lo >= 9 ? '9+' : v.lo >= 8 ? '8-9' : v.lo >= 6 ? '6-7' : v.lo >= 4 ? '4-5' : '0-3');
+function variantsDiffer(a, b) {
+  return a.label === b.label && (a.lo !== b.lo || a.hi !== b.hi);
 }
 function gradeTag(v, system, unit) {
   const l = variantLabel(v, system);
@@ -622,7 +616,7 @@ function gradeIdxFor(variants, brand) {
 
 
 // --- Pricing (MXN/kg), read from the per-grade `mayoreo`/`menudeo` on each variant ---
-function variantPrice(v, key = 'mayoreo') { return v && typeof v[key] === 'number' ? v[key] : null; }
+
 
 function MarblingPill({ marbling }) {
   const { t } = useLang();
@@ -639,7 +633,7 @@ function MarblingPill({ marbling }) {
   );
 }
 
-function MarblingScale({ marbling, vIdx, onSelect, brand, onBrand, priceKey = 'mayoreo' }) {
+function MarblingScale({ marbling, vIdx, onSelect, brand, onBrand }) {
   const { t } = useLang();
   const cfg = t.pdp.marbling;
   const s = cfg.systems[marbling.system] || cfg.systems.aus;
@@ -698,7 +692,7 @@ function MarblingScale({ marbling, vIdx, onSelect, brand, onBrand, priceKey = 'm
               <button key={i} onClick={() => onSelect(i)} aria-pressed={on}
                 style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', padding: '8px 16px', borderRadius: 'var(--radius-md)', fontFamily: 'var(--font-eyebrow)', fontWeight: 700, fontSize: '13px', letterSpacing: '0.03em',
                   border: '2px solid ' + (on ? 'var(--mc-red)' : 'var(--border-default)'), background: on ? 'var(--mc-red)' : 'transparent', color: on ? '#fff' : 'var(--text-strong)', transition: 'background var(--dur-fast), border-color var(--dur-fast)' }}>
-                <span>{gradeTag(vt, marbling.system, s.unit)}</span>
+                <span>{gradeTag(vt, marbling.system, s.unit)}{shown.some((j) => j !== i && variantsDiffer(marbling.variants[j], vt)) && ` (${vt.lo}–${vt.hi})`}</span>
               </button>
             );
           })}
@@ -747,19 +741,15 @@ function ProductDetail({ product, onAdd, onBack, cartWeight = 0 }) {
   // price/badge can never survive a brand switch.
   const [brandSel, setBrandSel] = React.useState(null);
   const [vSel, setVSel] = React.useState(null);
-  React.useEffect(() => { setBrandSel(null); setVSel(null); }, [product.id]);
   const brands = brandKeys(variants);
   const brand = brands.indexOf(brandSel) !== -1 ? brandSel : (brands[0] || null);
   const gradeIdx = gradeIdxFor(variants, brand);
   const vIdx = gradeIdx.indexOf(vSel) !== -1 ? vSel : (gradeIdx.length ? gradeIdx[0] : 0);
   // Switching brand drops the grade so it re-derives to that brand's lowest.
   const pickBrand = (k) => { setBrandSel(k); setVSel(null); };
-  // Link the carousel to the grade ONLY when each grade has its own distinct photo
-  // (e.g. rib eye). If all grades share one photo (e.g. L Grow's top/side/hero views),
-  // leave the carousel free to swipe the cover images instead.
-  const perGradePhotos = new Set(variants.map((v) => v.image)).size > 1;
-  const carouselIndex = perGradePhotos ? Math.max(0, imgs.indexOf(variants[vIdx].image)) : undefined;
-  const onCarousel = perGradePhotos ? (ci) => { const f = gradeIdx.find((i) => imgs.indexOf(variants[i].image) === ci); if (f != null) setVSel(f); } : undefined;
+  const variant = variants[vIdx];
+  const sku = variant ? variant.sku : product.sku;
+  const gradeImage = variant?.image ? imgs.indexOf(variant.image) : -1;
   const [tab, setTab] = React.useState('desc');
   // Preview uses the combined cart weight, matching final quote pricing.
   const [qty, setQty] = React.useState(5);
@@ -769,15 +759,17 @@ function ProductDetail({ product, onAdd, onBack, cartWeight = 0 }) {
   const maxQty = Infinity;
   const pickType = (val) => setQty(val === 'mayoreo' ? Math.max(qty, MAYOREO_MIN - cartWeight) : Math.max(1, Math.min(qty, MAYOREO_MIN - cartWeight - 1)));
   const genericOrigin = product.cat === 'jp' ? t.pdp.originJP : product.cat === 'us' ? t.pdp.originUS : t.pdp.originAU;
-  const sys = marbling ? (t.pdp.marbling.systems[marbling.system] || t.pdp.marbling.systems.aus) : null;
-  // Price follows the sale type: menudeo shows the menudeo price when captured,
-  // otherwise falls back to mayoreo (and the label says which one is shown).
-  const priceFor = (key) => marbling ? variantPrice(variants[vIdx], key) : (typeof product[key] === 'number' ? product[key] : null);
-  const mayoreoPrice = priceFor('mayoreo'), menudeoPrice = priceFor('menudeo');
-  const addSelection = () => onAdd(product, qty, saleType, { grade: marbling ? variantLabel(variants[vIdx], marbling.system) : null, unitMayoreo: mayoreoPrice, unitMenudeo: menudeoPrice });
+
+  const inquire = () => requestProductInfo(product, { variant, brand, qty: product.available ? qty : null, saleType });
+  const addSelection = () => onAdd(makeQuoteLine(product, variant, brand, qty));
+  const action = product.available ? addSelection : inquire;
+  const actionLabel = product.available ? fmt(t.pdp.addToOrder, { qty }) : t.review.askAvailability;
   return (
     <div className="mc-product-page" style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '32px 24px 80px' }}>
-      <div className="mc-mobile-buy"><div><strong>{p.name}</strong><small>{qty} kg · {saleType === 'mayoreo' ? t.pdp.mayoreo : t.pdp.menudeo}</small></div><Button variant="primary" disabled={!product.available} onClick={() => requestProductInfo(product, { variant: variants[vIdx], brand, qty, saleType })}>{t.review.moreInfo}</Button></div>
+      <div className="mc-mobile-buy">
+        <div><strong>{p.name}</strong><small>{product.available ? qty + ' kg · ' + t.pdp[saleType] : t.pdp.soldOut}</small></div>
+        <Button variant="primary" onClick={action}>{actionLabel}</Button>
+      </div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '24px' }}>
         <button onClick={onBack} style={{ border: 'none', background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)', fontFamily: 'var(--font-body)', fontSize: '14px', padding: 0 }}>
           <Icon name="ArrowLeft" size={16} color="var(--text-muted)" /> {t.pdp.back}
@@ -785,47 +777,54 @@ function ProductDetail({ product, onAdd, onBack, cartWeight = 0 }) {
         <ShareButton product={product} name={p.name} />
       </div>
       <div className="mc-pdp" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px', alignItems: 'start' }}>
-        <Carousel product={product} name={p.name} height={560} index={carouselIndex} onIndex={onCarousel} jumpKey={perGradePhotos ? vIdx : undefined} />
+        <div>
+          <Carousel product={product} name={p.name} height={560} index={Math.max(0, gradeImage)} jumpKey={brand + ':' + vIdx} />
+          {marbling && <p className="mc-reference-photo">{t.review.referencePhoto}</p>}
+        </div>
         <div>
           <h1 className="mc-page-title" style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '48px', lineHeight: 0.98, margin: '0 0 16px', color: 'var(--text-strong)' }}>{p.name}</h1>
-          {(product.weight || product.sku) && (
+          {!product.available && <p className="mc-quote-policy">{t.pdp.soldOut}</p>}
+          {(product.weight || sku) && (
             <div style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '-6px 0 16px' }}>
-              {product.weight}{product.weight && product.sku ? ' · ' : ''}{product.sku && `SKU ${product.sku}`}
+              {product.weight}{product.weight && sku ? ' · ' : ''}{sku && `SKU ${sku}`}
             </div>
           )}
-          {marbling && <MarblingScale marbling={marbling} vIdx={vIdx} onSelect={setVSel} brand={brand} onBrand={pickBrand} priceKey={saleType === 'menudeo' ? 'menudeo' : 'mayoreo'} />}
-          <Button variant="secondary" size="lg" fullWidth
-            onClick={() => requestProductInfo(product, { variant: variants[vIdx], brand, qty, saleType })}
+          {marbling && <MarblingScale marbling={marbling} vIdx={vIdx} onSelect={setVSel} brand={brand} onBrand={pickBrand} />}
+          {product.available && <Button variant="secondary" size="lg" fullWidth
+            onClick={inquire}
             iconLeft={<Icon name="MessageCircle" size={18} />}>
-            {t.review.moreInfo}
-          </Button>
-          <WholesaleProgress kg={cartWeight + qty} preview />
-          <div className="mc-pdp-actions" style={{ margin: '24px 0', display: 'flex', flexWrap: 'wrap', gap: '20px', alignItems: 'flex-end' }}>
-            <div>
-              <div style={{ fontFamily: 'var(--font-eyebrow)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600, fontSize: '12px', color: 'var(--text-muted)', marginBottom: '8px' }}>{t.pdp.saleType}</div>
-              <div role="group" aria-label={t.pdp.saleType} style={{ display: 'inline-flex', border: '2px solid var(--mc-charcoal)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
-                {[['menudeo', t.pdp.menudeo], ['mayoreo', t.pdp.mayoreo]].map(([val, label]) => {
-                  const on = saleType === val;
-                  return (
-                    <button key={val} disabled={val === "menudeo" && cartWeight >= MAYOREO_MIN - 1} onClick={() => pickType(val)} aria-pressed={on}
-                      style={{ border: 'none', cursor: 'pointer', padding: '0 16px', height: '44px', fontFamily: 'var(--font-eyebrow)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 700, fontSize: '13px', background: on ? 'var(--mc-charcoal)' : 'transparent', color: on ? 'var(--mc-paper)' : 'var(--text-strong)' }}>{label}</button>
-                  );
-                })}
+            {t.review.askWhatsApp}
+          </Button>}
+          {product.available && <>
+            <WholesaleProgress kg={cartWeight + qty} preview />
+            <div className="mc-pdp-actions" style={{ margin: '24px 0', display: 'flex', flexWrap: 'wrap', gap: '20px', alignItems: 'flex-end' }}>
+              <div>
+                <div style={{ fontFamily: 'var(--font-eyebrow)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600, fontSize: '12px', color: 'var(--text-muted)', marginBottom: '8px' }}>{t.pdp.saleType}</div>
+                <div role="group" aria-label={t.pdp.saleType} style={{ display: 'inline-flex', border: '2px solid var(--mc-charcoal)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
+                  {[['menudeo', t.pdp.menudeo], ['mayoreo', t.pdp.mayoreo]].map(([val, label]) => {
+                    const on = saleType === val;
+                    return (
+                      <button key={val} disabled={val === "menudeo" && cartWeight >= MAYOREO_MIN - 1} onClick={() => pickType(val)} aria-pressed={on}
+                        style={{ border: 'none', cursor: 'pointer', padding: '0 16px', height: '44px', fontFamily: 'var(--font-eyebrow)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 700, fontSize: '13px', background: on ? 'var(--mc-charcoal)' : 'transparent', color: on ? 'var(--mc-paper)' : 'var(--text-strong)' }}>{label}</button>
+                    );
+                  })}
+                </div>
+              </div>
+              <div>
+                <div style={{ fontFamily: 'var(--font-eyebrow)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600, fontSize: '12px', color: 'var(--text-muted)', marginBottom: '8px' }}>{t.pdp.qtyLabel}</div>
+                <div style={{ display: 'inline-flex', alignItems: 'center', border: '2px solid var(--mc-charcoal)', borderRadius: 'var(--radius-md)', height: '44px' }}>
+                  <button aria-label={t.review.decrease} disabled={qty <= minQty} onClick={() => setQty(Math.max(minQty, qty - 1))} style={qtyBtn}><Icon name="Minus" size={16} /></button>
+                  <span style={{ width: '48px', textAlign: 'center', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '18px' }}>{qty}</span>
+                  <button aria-label={t.review.increase} disabled={qty >= maxQty} onClick={() => setQty(Math.min(maxQty, qty + 1))} style={qtyBtn}><Icon name="Plus" size={16} /></button>
+                </div>
               </div>
             </div>
-            <div>
-              <div style={{ fontFamily: 'var(--font-eyebrow)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600, fontSize: '12px', color: 'var(--text-muted)', marginBottom: '8px' }}>{t.pdp.qtyLabel}</div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', border: '2px solid var(--mc-charcoal)', borderRadius: 'var(--radius-md)', height: '44px' }}>
-                <button aria-label={t.review.decrease} disabled={qty <= minQty} onClick={() => setQty(Math.max(minQty, qty - 1))} style={qtyBtn}><Icon name="Minus" size={16} /></button>
-                <span style={{ width: '48px', textAlign: 'center', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '18px' }}>{qty}</span>
-                <button aria-label={t.review.increase} disabled={qty >= maxQty} onClick={() => setQty(Math.min(maxQty, qty + 1))} style={qtyBtn}><Icon name="Plus" size={16} /></button>
-              </div>
-            </div>
-          </div>
+            <p className="mc-quote-policy">{t.review.quotePricing}</p>
+          </>}
           <Button variant="primary" size="lg" fullWidth
-            onClick={addSelection}
-            iconLeft={<Icon name="ShoppingCart" size={18} color="#fff" />}>
-            {fmt(t.pdp.addToOrder, { qty })}
+            onClick={action}
+            iconLeft={<Icon name={product.available ? "ShoppingCart" : "MessageCircle"} size={18} color="#fff" />}>
+            {actionLabel}
           </Button>
           <div className="mc-trust" style={{ display: 'flex', gap: '20px', margin: '20px 0 28px' }}>
             {t.pdp.trust.map(([ic, txt]) => (
@@ -852,7 +851,7 @@ function ProductDetail({ product, onAdd, onBack, cartWeight = 0 }) {
 
 /* ===== Cart drawer ===== */
 const miniBtn = { width: '26px', height: '26px', border: 'none', background: 'transparent', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--mc-charcoal)' };
-function CartDrawer({ open, items, onClose, onQty, onRemove, onReorder }) {
+function CartDrawer({ open, items, unavailable, onClose, onQty, onRemove, onReorder }) {
   const drawerRef = useDrawerFocus(open, onClose);
   const { Button } = window.MeatConnectionDesignSystem_3e7a26;
   const { t } = useLang();
@@ -864,6 +863,7 @@ function CartDrawer({ open, items, onClose, onQty, onRemove, onReorder }) {
           <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '20px' }}>{t.cart.title}</span>
           <button onClick={onClose} aria-label={t.cart.close} style={{ border: 'none', background: 'transparent', color: 'var(--mc-ink-200)', cursor: 'pointer', display: 'flex' }}><Icon name="X" size={22} color="var(--mc-ink-200)" /></button>
         </div>
+        {unavailable.length > 0 && <p className="mc-stock-notice" role="status">{t.review.unavailableLines} {unavailable.map(productName).join(', ')}</p>}
         {items.length === 0 ? (
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '14px', color: 'var(--text-muted)' }}>
             <Icon name="ShoppingCart" size={48} color="var(--mc-ink-300)" strokeWidth={1.4} />
@@ -874,7 +874,7 @@ function CartDrawer({ open, items, onClose, onQty, onRemove, onReorder }) {
         ) : (
           <div style={{ flex: 1, overflowY: 'auto', padding: '8px 0' }}>
             {items.map((it) => (
-              <div key={it.id} style={{ display: 'flex', gap: '14px', padding: '16px 22px', borderBottom: '1px solid var(--border-subtle)' }}>
+              <div key={lineKey(it)} style={{ display: 'flex', gap: '14px', padding: '16px 22px', borderBottom: '1px solid var(--border-subtle)' }}>
                 <div style={{ width: '64px', height: '64px', flex: 'none', overflow: 'hidden', borderRadius: 'var(--radius-sm)', background: 'var(--mc-charcoal)' }}>
                   <img src={it.img || window.MC_IMG[it.id]} alt={t.products[it.id].name} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
@@ -882,15 +882,15 @@ function CartDrawer({ open, items, onClose, onQty, onRemove, onReorder }) {
                   <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '15px', color: 'var(--text-strong)', lineHeight: 1.1, marginBottom: '3px' }}>{t.products[it.id].name}</div>
                   <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-muted)', marginBottom: '8px' }}>
                     {cartType(items) === 'menudeo' ? t.pdp.menudeo : t.pdp.mayoreo}
-                    {it.grade ? ' · ' + it.grade : ''}
+                    {selectionText(it) && ' · ' + selectionText(it)}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', border: '1px solid var(--border-default)', borderRadius: 'var(--radius-sm)' }}>
-                      <button aria-label={`${t.review.decrease}: ${productName(it.id)}`} onClick={() => onQty(it, -1)} style={miniBtn}><Icon name="Minus" size={13} /></button>
-                      <span style={{ width: '28px', textAlign: 'center', fontSize: '13px', fontWeight: 600 }}>{it.qty}</span>
-                      <button aria-label={`${t.review.increase}: ${productName(it.id)}`} onClick={() => onQty(it, 1)} style={miniBtn}><Icon name="Plus" size={13} /></button>
+                      <button aria-label={`${t.review.decrease}: ${productName(it.id)} · ${selectionText(it)}`} onClick={() => onQty(it, -1)} style={miniBtn}><Icon name="Minus" size={13} /></button>
+                      <span style={{ minWidth: '38px', textAlign: 'center', fontSize: '13px', fontWeight: 600 }}>{it.qty} kg</span>
+                      <button aria-label={`${t.review.increase}: ${productName(it.id)} · ${selectionText(it)}`} onClick={() => onQty(it, 1)} style={miniBtn}><Icon name="Plus" size={13} /></button>
                     </div>
-                    <button aria-label={`${t.review.remove}: ${productName(it.id)}`} onClick={() => onRemove(it)} style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'var(--text-faint)', display: 'flex', alignItems: 'center', gap: '4px' }}><Icon name="Trash2" size={14} color="var(--text-faint)" /></button>
+                    <button aria-label={`${t.review.remove}: ${productName(it.id)} · ${selectionText(it)}`} onClick={() => onRemove(it)} style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'var(--text-faint)', display: 'flex', alignItems: 'center', gap: '4px' }}><Icon name="Trash2" size={14} color="var(--text-faint)" /></button>
 
                   </div>
                 </div>
@@ -901,7 +901,7 @@ function CartDrawer({ open, items, onClose, onQty, onRemove, onReorder }) {
         <div style={{ padding: '18px 22px', borderTop: '2px solid var(--mc-charcoal)', background: 'var(--mc-bone)' }}>
           <WholesaleProgress kg={cartKg(items)} />
           <Button variant="primary" size="lg" fullWidth disabled={items.length === 0}
-            onClick={() => { saveLastOrder(items); openWhatsApp(t.wa.orderIntro + '\n' + orderLines(items)); }}
+            onClick={() => { writeQuote(LAST_ORDER_KEY, items); openWhatsApp(t.wa.orderIntro + '\n' + orderLines(items)); }}
             iconLeft={<Icon name="MessageCircle" size={18} color="#fff" />}>{t.cart.requestWhatsApp}</Button>
         </div>
       </aside>
@@ -953,13 +953,13 @@ function Footer({ onCategory, onAnchor }) {
     </footer>
   );
 }
-function ShopToolbar({ active, onPick, query, onQuery }) {
+function ShopToolbar({ active, onPick, query, onQuery, filtersOpen, toggleFilters, activeFilters }) {
   const { t, lang } = useLang();
   const cats = [['all', t.categories.all], ...CATEGORY_KEYS.map((k) => [k, catLabel(k, lang)])];
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '28px' }}>
-      {cats.map(([key, label]) => <button className="mc-category-filter" key={key} aria-pressed={active === key} onClick={() => onPick(key)}>{label}</button>)}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: 'auto', padding: '0 14px', height: '38px', minWidth: '210px', border: '1px solid var(--border-default)', borderRadius: '999px', background: '#fff' }}>
+    <div className="mc-shop-toolbar">
+      <div className="mc-catalog-categories">{cats.map(([key, label]) => <button className="mc-category-filter" key={key} aria-pressed={active === key} onClick={() => onPick(key)}>{label}</button>)}</div>
+      <div className="mc-shop-search" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: 'auto', padding: '0 14px', height: '38px', border: '1px solid var(--border-default)', borderRadius: '999px', background: '#fff' }}>
         <Icon name="Search" size={15} color="var(--text-muted)" />
         <input value={query} onChange={(e) => onQuery(e.target.value)} placeholder={t.shop.searchPlaceholder} aria-label={t.shop.searchPlaceholder}
           onFocus={(e) => { e.currentTarget.parentElement.style.borderColor = 'var(--text-strong)'; }}
@@ -972,6 +972,7 @@ function ShopToolbar({ active, onPick, query, onQuery }) {
           </button>
         )}
       </div>
+      <button type="button" className="mc-filter-toggle" aria-expanded={filtersOpen} aria-controls="catalog-filters" onClick={toggleFilters}>{t.review.filters}{activeFilters > 0 && ` (${activeFilters})`}</button>
     </div>
   );
 }
@@ -1006,6 +1007,10 @@ function Services() {
             </Card>
           ))}
         </div>
+        <figure className="mc-label-proof">
+          <img src={kingRiverLabel} alt={t.review.labelCaption} loading="lazy" />
+          <figcaption>{t.review.labelCaption}</figcaption>
+        </figure>
         <div className="mc-subservices" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px', marginTop: '24px', padding: '24px', background: 'var(--mc-charcoal)', borderRadius: 'var(--radius-md)' }}>
           {t.services.sub2.map(([ic, txt]) => (
             <div key={txt} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -1288,35 +1293,20 @@ function App() {
   const [active, setActive] = React.useState(_init.active);
   const [cat, setCat] = React.useState(_init.cat);
   const [cartOpen, setCartOpen] = React.useState(false);
-  // El carrito sobrevive recargas: se guarda lo mínimo (id, kg, grado y ambos
-  // precios) y se rehidrata por id — se descartan productos que ya no existen.
-  const CART_KEY = 'mc_cart';
-  const [cart, setCart] = React.useState(() => {
-    try {
-      const s = JSON.parse(localStorage.getItem(CART_KEY));
-      if (!Array.isArray(s)) return [];
-      const known = new Set(PRODUCTS.map((p) => p.id));
-      return s.filter((i) => i && known.has(i.id) && typeof i.qty === 'number' && i.qty > 0);
-    } catch (e) { return []; }
-  });
-  React.useEffect(() => {
-    try {
-      localStorage.setItem(CART_KEY, JSON.stringify(cart.map((i) => (
-        { id: i.id, qty: i.qty, saleType: i.saleType, grade: i.grade, unitMayoreo: i.unitMayoreo, unitMenudeo: i.unitMenudeo }
-      ))));
-    } catch (e) {}
-  }, [cart]);
+  const [restored] = React.useState(() => readQuote(CART_KEY));
+  const [cart, setCart] = React.useState(restored.items);
+  React.useEffect(() => { writeQuote(CART_KEY, cart); }, [cart]);
+  const [filtersOpen, setFiltersOpen] = React.useState(false);
   const [q, setQ] = React.useState('');
   const [brandFilter, setBrandFilter] = React.useState('');
   const [gradeFilter, setGradeFilter] = React.useState('');
-  function add(product, qty = 1, saleType = 'mayoreo', extra = {}) {
-    setCart((c) => { const ex = c.find((i) => i.id === product.id);
-      if (ex) return c.map((i) => i.id === product.id ? { ...i, qty: i.qty + qty, saleType, ...extra } : i);
-      return [...c, { ...product, qty, saleType, ...extra }]; });
+  function add(line) {
+    if (!IN_STOCK.some((p) => p.id === line.id)) return;
+    setCart((items) => addQuoteLine(items, line));
     setCartOpen(true);
   }
-  function changeQty(item, d) { setCart((c) => c.map((i) => i.id === item.id ? { ...i, qty: Math.max(1, i.qty + d) } : i)); }
-  function remove(item) { setCart((c) => c.filter((i) => i.id !== item.id)); }
+  function changeQty(item, d) { setCart((items) => items.map((i) => lineKey(i) === lineKey(item) ? { ...i, qty: Math.max(1, i.qty + d) } : i)); }
+  function remove(item) { setCart((items) => items.filter((i) => lineKey(i) !== lineKey(item))); }
   const route = (v, c, a) => { const path = pathFor(v, c, a); if (path !== window.location.pathname) window.history.pushState({}, '', path); };
   function open(product) { setActive(product); setView('product'); window.scrollTo(0, 0); route('product', cat, product); }
   function nav(v) { setView(v); if (v !== 'product') setActive(null); window.scrollTo(0, 0); route(v, cat, null); }
@@ -1329,8 +1319,12 @@ function App() {
   }, []);
   React.useEffect(() => {
     const nm = view === 'product' && active ? (PRODUCT_STRINGS.es[active.id] || {}).name : null;
-    document.title = nm ? `${nm} · Meat Connection` : (view === 'shop' ? 'Catálogo · Meat Connection' : 'Meat Connection — Distribuidor de Carne Premium en México');
-  }, [view, active]);
+    const category = view === 'shop' && cat !== 'all' ? catLabel(cat, 'es') : 'Catálogo';
+    document.title = nm ? `${nm} · Meat Connection` : (view === 'shop' ? category + ' · Meat Connection' : 'Meat Connection — Distribuidor de Carne Premium en México');
+    const canonical = document.querySelector('link[rel="canonical"]');
+    canonical.href = new URL(pathFor(view, cat, active), canonical.href).href;
+    document.querySelector('meta[property="og:url"]').content = canonical.href;
+  }, [view, active, cat]);
   function quote() { openWhatsApp(getStrings().wa.quote); }
   const count = cart.reduce((s, i) => s + i.qty, 0);
   const nq = normSearch(q.trim());
@@ -1361,14 +1355,14 @@ function App() {
         <ContactSection onQuote={quote} />
       </>)}
       {view === 'shop' && (
-        <section style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '40px 24px 80px' }}>
+        <section className="mc-shop-section" style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '40px 24px 80px' }}>
           <h1 className="mc-page-title" style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '48px', margin: '0 0 8px', color: 'var(--text-strong)' }}>{t.shop.title}</h1>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'var(--text-muted)', margin: '0 0 28px' }}>{fmt(filtered.length === 1 ? t.review.oneCut : t.shop.count, { n: filtered.length })}</p>
           <div className="mc-catalog-note">{t.review.wholesaleRule}</div>
-          <ShopToolbar active={cat} onPick={pickCat} query={q} onQuery={setQ} />
-          <div className="mc-catalog-filters">
-            <label>{t.review.brand}<select value={brandFilter} onChange={(e) => setBrandFilter(e.target.value)}><option value="">{t.review.allBrands}</option>{BRAND_LIST.map((b) => <option key={b.key} value={b.key}>{b.name}</option>)}</select></label>
-            <label>{t.review.marbling}<select value={gradeFilter} onChange={(e) => setGradeFilter(e.target.value)}><option value="">{t.review.allGrades}</option>{Array.from(new Map(IN_STOCK.flatMap((p) => (p.marbling?.variants || []).map((v) => [`${p.marbling.system}:${variantLabel(v, p.marbling.system)}`, gradeTag(v, p.marbling.system, (t.pdp.marbling.systems[p.marbling.system] || t.pdp.marbling.systems.aus).unit) + (v.lo === 0 && v.hi === 0 ? ' · ' + (t.pdp.marbling.systems[p.marbling.system] || t.pdp.marbling.systems.aus).name : '')]))).entries()).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
+          <ShopToolbar active={cat} onPick={pickCat} query={q} onQuery={setQ} filtersOpen={filtersOpen} toggleFilters={() => setFiltersOpen((v) => !v)} activeFilters={Number(!!brandFilter) + Number(!!gradeFilter)} />
+          <div id="catalog-filters" className={'mc-catalog-filters' + (filtersOpen ? ' is-open' : '')}>
+            <label>{t.review.brand}<select aria-label={t.review.brand} value={brandFilter} onChange={(e) => setBrandFilter(e.target.value)}><option value="">{t.review.allBrands}</option>{BRAND_LIST.map((b) => <option key={b.key} value={b.key}>{b.name}</option>)}</select></label>
+            <label>{t.review.marbling}<select aria-label={t.review.marbling} value={gradeFilter} onChange={(e) => setGradeFilter(e.target.value)}><option value="">{t.review.allGrades}</option>{Array.from(new Map(IN_STOCK.flatMap((p) => (p.marbling?.variants || []).map((v) => [`${p.marbling.system}:${variantLabel(v, p.marbling.system)}`, gradeTag(v, p.marbling.system, (t.pdp.marbling.systems[p.marbling.system] || t.pdp.marbling.systems.aus).unit) + (v.lo === 0 && v.hi === 0 ? ' · ' + (t.pdp.marbling.systems[p.marbling.system] || t.pdp.marbling.systems.aus).name : '')]))).entries()).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
             {(brandFilter || gradeFilter || q) && <button onClick={() => { setBrandFilter(''); setGradeFilter(''); setQ(''); }}>{t.review.clearFilters}</button>}
           </div>
           {filtered.length === 0 ? (
@@ -1387,9 +1381,9 @@ function App() {
           )}
         </section>
       )}
-      {view === 'product' && active && (<ProductDetail product={active} onAdd={add} onBack={() => nav('shop')} cartWeight={count} />)}
+      {view === 'product' && active && (<ProductDetail key={active.id} product={active} onAdd={add} onBack={() => nav('shop')} cartWeight={count} />)}
       <Footer onCategory={pickCat} onAnchor={goAnchor} />
-      <CartDrawer open={cartOpen} items={cart} onClose={() => setCartOpen(false)} onQty={changeQty} onRemove={remove} onReorder={reorderWhatsApp} />
+      <CartDrawer open={cartOpen} items={cart} unavailable={restored.unavailable} onClose={() => setCartOpen(false)} onQty={changeQty} onRemove={remove} onReorder={reorderWhatsApp} />
       <WhatsAppFab />
     </div>
   );

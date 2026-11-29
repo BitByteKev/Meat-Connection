@@ -4,6 +4,7 @@
 //
 // Request:  POST { password, products }
 // Env vars: ADMIN_PASSWORD, GITHUB_TOKEN  (+ optional GITHUB_REPO, GITHUB_BRANCH)
+import { assignProductSlugs, retiredProductSlugs } from '../src/product-slugs.js'
 import { timingSafeEqual } from 'node:crypto'
 import categories from '../src/categories.json' with { type: 'json' }
 
@@ -112,21 +113,28 @@ export default async function handler(req, res) {
   const invalid = validateCatalog(products)
   if (invalid) return res.status(400).json({ error: 'invalid_payload', detail: invalid })
 
-  const content = JSON.stringify(products, null, 2) + '\n'
-  const encoded = Buffer.from(content, 'utf8').toString('base64')
-
   try {
     // Get the current file SHA (required to update an existing file).
     let sha
+    let previous = []
     const getRes = await github(`/repos/${REPO}/contents/${FILE_PATH}?ref=${BRANCH}`)
     if (getRes.ok) {
       const cur = await getRes.json()
       sha = cur.sha
+      previous = JSON.parse(Buffer.from(cur.content, 'base64').toString('utf8'))
     } else if (getRes.status !== 404) {
       const detail = await getRes.text()
       return res.status(502).json({ error: 'github_read_failed', status: getRes.status, detail })
     }
 
+    const existingSlugs = new Map(previous.map((p) => [p.id, p.slug]))
+    let catalog
+    try {
+      catalog = assignProductSlugs(products.map((p) => ({ ...p, slug: existingSlugs.get(p.id) || p.slug })), retiredProductSlugs)
+    } catch (error) {
+      return res.status(400).json({ error: 'invalid_product_url', detail: error.message })
+    }
+    const encoded = Buffer.from(JSON.stringify(catalog, null, 2) + '\n').toString('base64')
     const putRes = await github(`/repos/${REPO}/contents/${FILE_PATH}`, {
       method: 'PUT',
       body: JSON.stringify({

@@ -16,8 +16,8 @@ for (const path in imageModules) {
   imageByFile[file] = imageModules[path]
 }
 
-export const PRODUCTS = catalog.map(({ id, cat, tone, images, marbling, available, sku, weight, mayoreo, menudeo }) => ({
-  id, cat, tone, images, marbling: marbling || null,
+export const PRODUCTS = catalog.map(({ id, slug, cat, tone, images, marbling, available, sku, weight, mayoreo, menudeo }) => ({
+  id, slug, cat, tone, images, marbling: marbling || null,
   available: available !== false, sku: sku || '', weight: weight || '',
   mayoreo: typeof mayoreo === 'number' ? mayoreo : null,
   menudeo: typeof menudeo === 'number' ? menudeo : null,
