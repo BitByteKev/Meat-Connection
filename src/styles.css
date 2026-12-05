@@ -301,9 +301,6 @@ body:has(aside[aria-hidden="false"]) .mc-whatsapp-fab { visibility: hidden; }
 .mc-cut-card:hover, .mc-cut-card:focus-visible { border-color: var(--mc-red); box-shadow: var(--shadow-md); }
 .mc-cut-link { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding: 10px 0 0; border-top: 1px solid var(--border-subtle); font-weight: 600; color: var(--mc-red); }
 .mc-hero-wholesale { font-weight: 600; color: var(--mc-paper); margin: -10px 0 14px; }
-.mc-label-proof { display: flex; align-items: center; gap: 20px; margin: 24px 0; }
-.mc-label-proof img { width: 150px; height: 170px; border-radius: var(--radius-md); object-fit: cover; }
-.mc-label-proof figcaption { max-width: 34ch; font-size: 15px; line-height: 1.6; }
 .mc-reference-photo, .mc-stock-notice { font-size: 13px; line-height: 1.5; color: var(--text-muted); }
 .mc-stock-notice { margin: 12px 22px; }
 .mc-quote-policy { font-weight: 600; color: var(--text-strong); }
@@ -320,7 +317,6 @@ body:has(aside[aria-hidden="false"]) .mc-whatsapp-fab { visibility: hidden; }
   .mc-filter-toggle { display: block; order: -1; min-height: 40px; padding: 0 14px; border: 1px solid var(--border-default); border-radius: var(--radius-md); color: var(--text-strong); background: var(--surface-card); font: 600 13px var(--font-body); }
   .mc-catalog-filters:not(.is-open) { display: none; }
   .mc-shop-toolbar .mc-category-filter { min-height: 34px; font-size: 12px; padding: 5px 11px; }
-  .mc-label-proof img { width: 105px; height: 125px; }
   .mc-mobile-buy button { white-space: normal; max-width: 60%; }
   body:has(.mc-mobile-buy) .mc-whatsapp-fab { display: none !important; }
 }

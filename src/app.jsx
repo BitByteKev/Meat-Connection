@@ -5,7 +5,6 @@ import { Analytics } from '@vercel/analytics/react'
 import { LangProvider, useLang, getStrings, fmt } from './i18n.jsx'
 import { PRODUCTS as PRODUCT_LIST, PRODUCT_STRINGS } from './products.js'
 import { CATEGORY_KEYS, CAT_SLUG, SLUG_CAT, catOf, catLabel } from './categories.js'
-import kingRiverLabel from '../images/whatsapp-image-2026-07-28-at-15-25-38-ms58809j355.webp';
 import AdminApp from './admin/AdminApp.jsx'
 
 
@@ -1007,10 +1006,6 @@ function Services() {
             </Card>
           ))}
         </div>
-        <figure className="mc-label-proof">
-          <img src={kingRiverLabel} alt={t.review.labelCaption} loading="lazy" />
-          <figcaption>{t.review.labelCaption}</figcaption>
-        </figure>
         <div className="mc-subservices" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px', marginTop: '24px', padding: '24px', background: 'var(--mc-charcoal)', borderRadius: 'var(--radius-md)' }}>
           {t.services.sub2.map(([ic, txt]) => (
             <div key={txt} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
